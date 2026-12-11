@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop N Shop – French Fries Menu</title>
+<meta name="claude:search" content="Menu page for Stop N Shop, a quick-bites fries stall. Shows six French fries items with prices in rupees, a spicy tag and a best seller tag, and a filter for cheesy or spicy fries. Dark background with golden yellow type and red accents, like a printed menu board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #17181a;
+  --bg-nav: rgba(23, 24, 26, .92);
+  --gold: #f2bd2c;
+  --gold-soft: #d9a924;
+  --red: #d8312a;
+  --text: #f4efe4;
+  --muted: #b9b4a8;
+  --font-display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --font-body: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --radius: 4px;
+  --maxw: 1120px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px)); }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0;
+  background: var(--bg) radial-gradient(ellipse at 50% 0%, #26282b 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--space-3); }
+
+/* ---------- Navigation (mobile-first) ---------- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg-nav); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(242, 189, 44, .2);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 21; }
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
+.brand { font-family: var(--font-display); color: var(--gold); font-size: 1.5rem; letter-spacing: .04em; }
+.nav-toggle {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  background: none; border: 1px solid rgba(242, 189, 44, .4); border-radius: var(--radius);
+  color: var(--gold); cursor: pointer;
+}
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+.nav-links {
+  list-style: none; margin: 0; padding: 0;
+  display: none; flex-direction: column; gap: 0;
+  position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--bg); border-bottom: 1px solid rgba(242, 189, 44, .2);
+}
+.nav-links.is-open { display: flex; }
+.nav-links a { display: block; padding: var(--space-2) var(--space-3); font-weight: 500; color: var(--text); }
+.nav-links a:hover { color: var(--gold); }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: var(--space-4) 0 var(--space-3); }
+.hero h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 400; color: var(--gold);
+  font-size: clamp(3.25rem, 15vw, 7.5rem); line-height: 1; letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.tagline { margin: var(--space-2) 0 0; color: var(--gold-soft); letter-spacing: .22em; font-size: clamp(.75rem, 3.2vw, 1.35rem); text-transform: uppercase; font-weight: 400; }
+.rule { width: min(70%, 460px); height: 2px; margin: var(--space-2) auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); border: 0; }
+
+/* ---------- Section heading with red slashes ---------- */
+.section-title { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin: var(--space-4) 0 var(--space-3); }
+.section-title h2 { margin: 0; color: var(--gold); font-weight: 700; font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.1; text-transform: uppercase; }
+.slash { flex: 0 1 90px; height: 6px; background: var(--red); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.slash.right { transform: scaleX(-1); }
+
+/* ---------- Filters ---------- */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); margin-bottom: var(--space-4); }
+.chip {
+  font: 500 .9rem var(--font-body); color: var(--gold);
+  background: transparent; border: 1px solid rgba(242, 189, 44, .5); border-radius: 999px;
+  padding: .45rem 1.1rem; cursor: pointer; min-height: 40px;
+  transition: background .2s, color .2s;
+}
+.chip[aria-pressed="true"] { background: var(--gold); color: #1a1a1a; border-color: var(--gold); }
+
+/* ---------- Menu list: single column, two columns from tablet-landscape up ---------- */
+.menu { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-3); max-width: 780px; }
+.menu-item[hidden] { display: none; }
+.row { display: flex; align-items: baseline; gap: .6rem; }
+.name { margin: 0; color: var(--gold); font-weight: 600; font-size: clamp(1.05rem, 4.4vw, 1.55rem); line-height: 1.25; }
+.leader { flex: 1 1 auto; min-width: 1rem; border-bottom: 2px dotted rgba(242, 189, 44, .55); transform: translateY(-.3em); }
+.price { color: var(--gold); font-weight: 600; font-size: clamp(1.05rem, 4.4vw, 1.55rem); white-space: nowrap; }
+.desc { margin: .15rem 0 0; color: var(--text); font-size: clamp(.9rem, 3.6vw, 1.1rem); }
+.badge { display: inline-block; vertical-align: middle; margin-left: .5rem; padding: .1rem .55rem; border-radius: 4px; background: var(--red); color: #fff; font-size: .68rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; line-height: 1.5; }
+.empty { text-align: center; color: var(--muted); margin: var(--space-3) 0 0; }
+
+/* ---------- Hero food image with fade into the background ---------- */
+.feature { position: relative; margin-top: var(--space-5); }
+.feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center bottom; }
+.feature::before { content: ""; position: absolute; inset: 0 0 auto; height: 45%; background: linear-gradient(var(--bg), transparent); z-index: 1; }
+
+.site-footer { padding: var(--space-3) 0 var(--space-4); text-align: center; color: var(--muted); font-size: .85rem; background: #0f1011; }
+.site-footer p { margin: 0; }
+
+/* ---------- Tablet (768px) ---------- */
+@media (min-width: 768px) {
+  .nav-toggle { display: none; }
+  .nav-links { display: flex; position: static; flex-direction: row; gap: var(--space-3); background: none; border: 0; }
+  .nav-links a { padding: .5rem .25rem; }
+  .feature img { aspect-ratio: 16 / 7; }
+}
+
+/* ---------- Desktop (1200px+) ---------- */
+@media (min-width: 1200px) {
+  .menu { max-width: var(--maxw); grid-template-columns: 1fr 1fr; column-gap: var(--space-5); row-gap: var(--space-4); }
+  .feature img { aspect-ratio: 21 / 7; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chip { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top">Stop N Shop</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">French fries</a></li>
+      <li><a href="#best-seller">Best seller</a></li>
+      <li><a href="#photo">Gallery</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>Stop N Shop</h1>
+    <p class="tagline">Quick bites ▪ Crispy cravings</p>
+    <hr class="rule">
+  </section>
+
+  <section class="wrap" id="menu" aria-labelledby="menuTitle">
+    <div class="section-title">
+      <span class="slash" aria-hidden="true"></span>
+      <h2 id="menuTitle">French Fries</h2>
+      <span class="slash right" aria-hidden="true"></span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter menu">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="cheesy" aria-pressed="false">Cheesy</button>
+      <button class="chip" type="button" data-filter="spicy" aria-pressed="false">Spicy</button>
+    </div>
+
+    <ul class="menu" id="menuList">
+      <li class="menu-item" data-tags="classic">
+        <div class="row"><h3 class="name">Classic French Fries</h3><span class="leader" aria-hidden="true"></span><span class="price">₹100</span></div>
+        <p class="desc">Golden, crispy salted potato fries cooked to perfection</p>
+      </li>
+      <li class="menu-item" data-tags="classic cheesy">
+        <div class="row"><h3 class="name">Classic Cheesy French Fries</h3><span class="leader" aria-hidden="true"></span><span class="price">₹120</span></div>
+        <p class="desc">Crispy fries drizzled with rich, creamy melted cheese</p>
+      </li>
+      <li class="menu-item" data-tags="spicy">
+        <div class="row"><h3 class="name">Peri Peri French Fries <span class="badge">Spicy</span></h3><span class="leader" aria-hidden="true"></span><span class="price">₹100</span></div>
+        <p class="desc">Tossed in spicy, tangy peri peri seasoning blend</p>
+      </li>
+      <li class="menu-item" data-tags="spicy cheesy">
+        <div class="row"><h3 class="name">Peri Peri Cheesy French Fries</h3><span class="leader" aria-hidden="true"></span><span class="price">₹140</span></div>
+        <p class="desc">Fiery peri peri fries topped with velvety warm melted cheese</p>
+      </li>
+      <li class="menu-item" data-tags="spicy">
+        <div class="row"><h3 class="name">Masala Popcorn French Fries</h3><span class="leader" aria-hidden="true"></span><span class="price">₹160</span></div>
+        <p class="desc">Crispy seasoned fries loaded with spicy masala popcorn bites</p>
+      </li>
+      <li class="menu-item" id="best-seller" data-tags="spicy">
+        <div class="row"><h3 class="name">Sauce Loaded French Fries <span class="badge">Best seller</span></h3><span class="leader" aria-hidden="true"></span><span class="price">₹160</span></div>
+        <p class="desc">Smothered in a signature blend of tangy, creamy, and spicy sauces</p>
+      </li>
+    </ul>
+    <p class="empty" id="emptyMsg" hidden>No items match this filter.</p>
+  </section>
+
+  <figure class="feature" id="photo" style="margin-bottom:0">
+    <!-- Remote placeholders are blocked on hosted pages, so this is an inline SVG stand-in sized 1200x500.
+         Swap the src for a real photo, e.g. https://placehold.co/1200x500 -->
+    <img width="1200" height="500" alt="Pile of golden French fries drizzled with melted cheese and sauce, dusted with red seasoning"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 500'%3E%3Crect width='1200' height='500' fill='%23141517'/%3E%3Cg fill='%23e9b94a'%3E%3Crect x='80' y='250' width='46' height='330' rx='8' transform='rotate(-62 80 250)'/%3E%3Crect x='250' y='150' width='46' height='420' rx='8' transform='rotate(-35 250 150)' fill='%23f2c862'/%3E%3Crect x='430' y='120' width='46' height='440' rx='8' transform='rotate(58 430 120)'/%3E%3Crect x='560' y='90' width='46' height='440' rx='8' transform='rotate(-52 560 90)' fill='%23f2c862'/%3E%3Crect x='700' y='130' width='46' height='420' rx='8' transform='rotate(32 700 130)'/%3E%3Crect x='860' y='110' width='46' height='430' rx='8' transform='rotate(-28 860 110)' fill='%23dca735'/%3E%3Crect x='980' y='150' width='46' height='400' rx='8' transform='rotate(64 980 150)' fill='%23f2c862'/%3E%3Crect x='330' y='260' width='46' height='300' rx='8' transform='rotate(-80 330 260)' fill='%23dca735'/%3E%3Crect x='760' y='300' width='46' height='300' rx='8' transform='rotate(72 760 300)' fill='%23dca735'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f7a928' stroke-width='16' stroke-linecap='round'%3E%3Cpath d='M120 330c80-60 150 20 230-20s130-40 200 10'/%3E%3Cpath d='M620 300c70-50 130 30 210-10s120-30 190 20'/%3E%3C/g%3E%3Cpath d='M200 400c60-30 120 20 190-10s110-10 170 20' fill='none' stroke='%23f0c9a8' stroke-width='10' stroke-linecap='round'/%3E%3Cg fill='%23c8321f'%3E%3Ccircle cx='300' cy='260' r='4'/%3E%3Ccircle cx='480' cy='230' r='5'/%3E%3Ccircle cx='640' cy='250' r='4'/%3E%3Ccircle cx='820' cy='280' r='5'/%3E%3Ccircle cx='540' cy='330' r='4'/%3E%3Ccircle cx='400' cy='350' r='5'/%3E%3C/g%3E%3C/svg%3E">
+  </figure>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>© <span id="year">2026</span> Stop N Shop. Prices in Indian rupees (₹).</p></div>
+</footer>
+
+<script>
+/* ---------- Mobile navigation toggle ---------- */
+(function () {
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+
+  function setOpen(open) {
+    links.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  // Close after choosing a link
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  // Close with Escape and when the viewport grows to the desktop layout
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', function () { setOpen(false); });
+})();
+
+/* ---------- Menu filter (All / Cheesy / Spicy) ---------- */
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var items = document.querySelectorAll('.menu-item');
+  var empty = document.getElementById('emptyMsg');
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var filter = chip.dataset.filter;
+      var shown = 0;
+
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+
+      items.forEach(function (item) {
+        var tags = item.dataset.tags.split(' ');
+        var match = filter === 'all' || tags.indexOf(filter) !== -1;
+        item.hidden = !match;
+        if (match) shown++;
+      });
+      empty.hidden = shown !== 0;
+    });
+  });
+})();
+
+/* ---------- Footer year ---------- */
+try { document.getElementById('year').textContent = new Date().getFullYear(); } catch (e) {}
+</script>
+</body>
+</html>
